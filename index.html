@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn tập đề cương – Lớp 6A5</title>
+<style>
+:root{--bg:#f3f5f1;--c:#fff;--t:#1c2a24;--m:#5f6f67;--p:#0f766e;--pt:#fff;--b:#d5ddd6;--ok:#15803d;--no:#c62828;--okb:#e6f5ea;--nob:#fdeaea;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1714;--c:#17211d;--t:#e6efe9;--m:#9ab0a5;--p:#4fd1c0;--pt:#0b1612;--b:#2b3b34;--ok:#4ade80;--no:#f87171;--okb:#12301f;--nob:#3a1818;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:820px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.2em 0 .1em}
+.sc{color:var(--m);margin:0}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-top:22px}
+.card{background:var(--c);border:1.5px solid var(--b);border-radius:14px;padding:18px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.card:hover,.card:focus-visible{border-color:var(--p)}
+.card b{display:block;font-size:1.15rem}.card span{color:var(--m);font-size:.9rem}
+.tag{display:inline-block;margin-top:8px;background:var(--p);color:var(--pt);border-radius:20px;padding:1px 10px;font-size:.8rem}
+.btn{background:var(--c);color:var(--t);border:1px solid var(--b);border-radius:10px;padding:8px 12px;font:inherit;font-size:.9rem;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.p{background:var(--p);color:var(--pt);border-color:var(--p);font-weight:600}
+.btn.big{width:100%;padding:14px;font-size:1.05rem}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.top h1{font-size:1.2rem;margin:0}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--b);margin-top:8px}
+#cnt{font-weight:600;margin-right:auto}
+.pr{height:8px;background:var(--b);border-radius:9px;overflow:hidden;margin-top:8px}
+#fill{height:100%;background:var(--p);width:0;transition:width .3s}
+#grid{display:none;flex-wrap:wrap;gap:6px;margin-top:10px}#grid.open{display:flex}
+.n{min-width:40px;height:40px;border-radius:9px;border:1px solid var(--b);background:var(--c);color:var(--t);font:inherit;cursor:pointer}
+.n.dn{background:var(--p);color:var(--pt);border-color:var(--p)}
+.n.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.n.no{background:var(--no);color:#fff;border-color:var(--no)}
+.tb{margin:12px 0}
+h2.ph{font-size:1.05rem;margin:22px 0 4px}
+.q{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:14px;margin:12px 0;scroll-margin-top:120px}
+.q.flash{box-shadow:0 0 0 3px var(--p)}
+.q.bad{border-color:var(--no)}.q.good{border-color:var(--ok)}
+.q h3{font-size:1rem;margin:0 0 10px;font-weight:500}
+.o{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:1.5px solid var(--b);border-radius:10px;background:var(--c);color:var(--t);font:inherit;cursor:pointer}
+.o i{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--b);display:grid;place-items:center;font-style:normal;font-size:.85rem;font-weight:600}
+.o.sel{border-color:var(--p);background:color-mix(in srgb,var(--p) 14%,var(--c))}
+.o.ok{border-color:var(--ok);background:var(--okb)}.o.no{border-color:var(--no);background:var(--nob)}
+.r{border-top:1px solid var(--b);padding:10px 0 4px;border-left:4px solid transparent;padding-left:8px}
+.r.ok{border-left-color:var(--ok)}.r.no{border-left-color:var(--no)}
+.r p{margin:0 0 8px}
+.tf{display:flex;gap:8px}.tf .o{margin:0;justify-content:center;width:auto;flex:1}
+.res{background:var(--c);border:2px solid var(--p);border-radius:14px;padding:16px;margin:14px 0}
+.res h2{margin:0 0 8px;font-size:1.2rem}.res h4{margin:14px 0 6px}
+.res .g{color:var(--ok)}.res .rd{color:var(--no)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--b);border-radius:20px;padding:3px 12px;background:var(--bg);color:var(--t);font:inherit;font-size:.9rem}
+button.chip{cursor:pointer}.chip.w{border-color:var(--no);color:var(--no)}
+.note{background:color-mix(in srgb,var(--p) 12%,var(--c));border-radius:10px;padding:10px 12px;margin:10px 0}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--t);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9;max-width:90%;text-align:center}
+#toast.on{opacity:1}
+button:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="w">
+
+<!-- TRANG CHỦ -->
+<div id="home">
+  <h1>Ôn tập đề cương</h1>
+  <p class="sc">Trường THCS Nguyễn Chí Thanh – Lớp 6A5</p>
+  <p class="sc" style="margin-top:14px">Chọn môn học để bắt đầu. Bài đang làm dở được tự lưu trên máy.</p>
+  <div class="cards" id="cards"></div>
+</div>
+
+<!-- TRANG LÀM BÀI -->
+<div id="quiz" class="hide">
+  <div class="top"><button class="btn" id="back">← Trang chủ</button><h1 id="qt"></h1></div>
+  <div id="bar">
+    <div class="row">
+      <span id="cnt"></span>
+      <button class="btn p" id="nx">Đến câu chưa làm</button>
+      <button class="btn" id="gb">Bảng câu hỏi</button>
+    </div>
+    <div class="pr"><div id="fill"></div></div>
+    <div id="grid"></div>
+  </div>
+  <div class="row tb">
+    <button class="btn sh" id="sq">Xáo trộn câu</button>
+    <button class="btn sh" id="so">Xáo trộn đáp án</button>
+    <button class="btn sh" id="df">Về mặc định</button>
+    <button class="btn" id="rs">Làm lại từ đầu</button>
+  </div>
+  <div id="app"></div>
+</div>
+
+</div>
+<div id="toast"></div>
+
+<script>
+/* ============ DỮ LIỆU CÁC MÔN HỌC ============
+ Muốn thêm môn mới: copy cả khối { ... } của môn Khoa học, dán thêm một dấu phẩy phía sau rồi sửa nội dung.
+ - id: tên không dấu, không trùng môn khác
+ - p1 (Phần I): ["Câu hỏi", ["A","B","C","D"], vị trí đáp án đúng (0=A, 1=B, 2=C, 3=D)]
+ - p2 (Phần II): mỗi câu là một danh sách các ý: ["Nội dung ý", true nếu ĐÚNG / false nếu SAI]
+*/
+const SUBJECTS=[
+{id:"khoa-hoc",name:"Khoa học",icon:"🔬",desc:"Đề cương – Trắc nghiệm (Phần I và II)",
+p1:[
+["Trường hợp nào sau đây là chất tinh khiết?",["Nước biển.","Nước cất dùng pha thuốc tiêm.","Nước cam vắt.","Nước khoáng."],1],
+["Hỗn hợp nào sau đây là hỗn hợp đồng nhất?",["Nước phù sa.","Hỗn hợp dầu ăn và nước.","Dung dịch nước muối.","Nước bột sắn dây."],2],
+["Khi hoà tan hoàn toàn 1 thìa đường vào cốc nước lọc, chất đóng vai trò là dung môi là",["nước lọc.","đường.","không khí.","nước đường."],0],
+["Khi cho bột mì vào nước và khuấy đều, ta thu được",["Dung dịch.","Huyền phù.","Dung môi.","Nhũ tương."],1],
+["Hỗn hợp thu được khi cho dầu ăn vào giấm và khuấy đều là:",["Dung dịch.","Huyền phù.","Dung môi.","Nhũ tương."],3],
+["Phương pháp tách các chất rắn lơ lửng nặng hơn ra khỏi các chất nhẹ hơn được gọi là gì?",["Lọc.","Chiết.","Lắng.","Cô cạn."],2],
+["Để tách các chất khó bay hơi ra khỏi các chất dễ bay hơi, người ta áp dụng phương pháp nào?",["Lọc.","Chiết.","Lắng.","Cô cạn."],3],
+["Nếu không may làm đổ dầu ăn vào nước, ta dùng phương pháp nào để tách riêng dầu ăn ra khỏi nước?",["Dùng máy li tâm.","Cô cạn.","Chiết","Lọc."],2],
+["Trong phòng thí nghiệm có một bình chứa hỗn hợp gồm xăng và nước (xăng không tan trong nước và nhẹ hơn nước nên nổi lên lớp trên mặt nước). Để tách riêng xăng và nước bằng phễu chiết, thao tác nào sau đây là đúng?",["Rót hỗn hợp vào phễu chiết đã khoá van rồi để yên cho tách thành hai lớp; sau đó mở nắp phễu, vặn từ từ khoá phễu cho lớp nước phía dưới chảy hết xuống cốc hứng và khoá lại ngay khi lớp xăng vừa chạm tới khoá.","Rót hỗn hợp vào phễu chiết đã khoá van rồi để yên cho tách thành hai lớp; sau đó vặn khoá phễu cho lớp xăng phía dưới chảy xuống cốc hứng trước rồi mới đến lớp nước.","Đổ hỗn hợp qua phễu có lót giấy lọc để giữ lại lớp xăng trên giấy lọc, còn nước chảy xuống cốc hứng.","Cho hỗn hợp vào bát sứ rồi đun nóng bằng đèn cồn cho nước bay hơi hết, thu lấy xăng còn lại trong bát sứ."],0],
+["Trong sinh hoạt hằng ngày, nước giếng khoan hoặc nước sông thường lẫn các hạt phù sa, cặn bẩn không tan làm nước bị đục. Để thu được nước trong phục vụ sinh hoạt, người ta cho nước chảy qua bể lọc gồm các lớp cát, sỏi, than hoạt tính. Biện pháp này vận dụng phương pháp tách chất nào và dựa trên tính chất vật lí nào?",["Phương pháp lọc; dựa vào sự khác nhau về tính tan và kích thước hạt giữa các tạp chất rắn không tan với nước.","Phương pháp cô cạn; dựa vào khả năng bay hơi nhanh của các hạt phù sa khi gặp cát, sỏi.","Phương pháp chiết; dựa vào việc các hạt phù sa nhẹ hơn nước nên nổi hết lên trên lớp sỏi.","Phương pháp hoà tan; dựa vào việc cát, sỏi làm cho các hạt phù sa tan hết vào nước."],0],
+["Đơn vị cơ bản cấu tạo nên mọi cơ thể sinh vật là",["mô.","cơ quan.","tế bào.","hệ cơ quan."],2],
+["Để quan sát hầu hết các loại tế bào thực vật, động vật và vi khuẩn, người ta phải sử dụng dụng cụ nào sau đây?",["Kính lúp.","Kính hiển vi.","Ống nhòm.","Kính thiên văn."],1],
+["Tế bào nào sau đây có kích thước đủ lớn để quan sát được bằng mắt thường?",["Tế bào vi khuẩn.","Tế bào biểu bì lá.","Tế bào trứng cá.","Tế bào thần kinh."],2],
+["Phát biểu nào sau đây đúng khi nói về hình dạng và kích thước của tế bào?",["Tất cả các loại tế bào đều có hình dạng và kích thước giống nhau.","Các loại tế bào khác nhau thường có hình dạng và kích thước khác nhau.","Tất cả tế bào đều có cùng kích thước nhưng khác hình dạng.","Tất cả tế bào đều có cùng hình dạng nhưng khác kích thước."],1],
+["Tế bào được coi là đơn vị cơ bản của sự sống vì",["tế bào có kích thước rất nhỏ bé.","mọi cơ thể sống đều được cấu tạo từ tế bào và tế bào thực hiện đầy đủ các quá trình sống cơ bản.","tế bào chỉ có ở động vật và thực vật bậc cao.","tế bào không cần trao đổi chất với môi trường."],1],
+["Ba thành phần cấu tạo chính của một tế bào nhân thực điển hình gồm",["màng tế bào, tế bào chất và nhân tế bào.","thành tế bào, lục lạp và không bào.","màng tế bào, vùng nhân và roi.","thành tế bào, tế bào chất và lục lạp."],0],
+["Thành phần nào có ở mọi tế bào, bao bọc tế bào chất và tham gia vào quá trình trao đổi chất giữa tế bào với môi trường?",["Thành tế bào.","Màng tế bào.","Lục lạp.","Không bào lớn."],1],
+["Bào quan thực hiện chức năng quang hợp ở cây xanh, chứa diệp lục tạo nên màu xanh của lá cây là",["nhân tế bào","không bào.","lục lạp.","màng tế bào."],2],
+["Thành phần nào của tế bào là nơi chứa vật chất di truyền và giữ vai trò trung tâm điều khiển mọi hoạt động sống của tế bào?",["Tế bào chất.","Màng tế bào.","Nhân hoặc vùng nhân.","Thành tế bào."],2],
+["Điểm khác nhau cơ bản giữa tế bào nhân sơ và tế bào nhân thực là tế bào nhân sơ là",["chưa có nhân hoàn chỉnh (chưa có màng nhân).","có kích thước rất lớn, nhìn thấy bằng mắt thường.","có rất nhiều lục lạp trong tế bào chất.","không có màng tế bào và tế bào chất."],0],
+["Khi tế bào lớn lên đến một kích thước nhất định thì sẽ diễn ra quá trình nào tiếp theo?",["Ngừng mọi hoạt động trao đổi chất.","Phân chia tế bào.","Giảm dần kích thước về ban đầu.","Biến mất hoàn toàn."],1],
+["Sự sinh sản của tế bào có ý nghĩa gì đối với cơ thể đa bào?",["Làm giảm số lượng tế bào của cơ thể.","Làm tăng số lượng tế bào, thay thế tế bào già, chết, tổn thương giúp cơ thể lớn lên và phát triển.","Làm cho cơ thể ngừng sinh trưởng.","Biến đổi tế bào động vật thành tế bào thực vật."],1],
+["Một tế bào ở mô phân sinh ngọn của cây hành tiến hành phân chia liên tiếp 3 lần trong điều kiện bình thường. Số tế bào con được tạo ra là",["3 tế bào.","6 tế bào.","8 tế bào.","9 tế bào."],2],
+["Từ 1 tế bào ban đầu phân chia liên tiếp 5 lần sẽ tạo ra bao nhiêu tế bào con?",["10 tế bào.","16 tế bào.","25 tế bào.","32 tế bào."],3],
+["Ở cơ thể thực vật, các tế bào đã sinh sản và phân hóa thì không sinh sản được nữa ngoại trừ tế bào nào có khả năng sinh sản?",["Tế bào ở mô phân sinh (đầu chóp rễ, chồi...).","Tế bào vỏ cây đã chết.","Tế bào mạch gỗ đã hoá gỗ.","Tế bào lông hút đã già."],0],
+["Cơ thể đơn bào có đặc điểm nào sau đây?",["Có cấu tạo gồm rất nhiều tế bào chuyên hoá.","Cơ thể chỉ là một tế bào và tế bào này đồng thời thực hiện tất cả các quá trình sống cơ bản.","Luôn có kích thước lớn, dễ dàng quan sát bằng mắt thường.","Không có khả năng sinh sản và cảm ứng."],1],
+["Sinh vật nào sau đây là cơ thể đơn bào?",["Cây hoa mai.","Con thỏ.","Vi khuẩn.","Con bướm."],2],
+["Trong các nhóm sau, nhóm nào gồm toàn cơ thể đơn bào?",["Vi khuẩn, trùng biến hình (amip), tảo lục đơn bào.","Cây quất, trùng giày, con ếch.","Nấm men bánh mì, cây lúa, vi khuẩn.","Em bé, con bướm, trùng roi xanh."],0],
+["Phát biểu nào sau đây đúng khi nói về cơ thể đa bào?",["Cơ thể chỉ được cấu tạo từ một tế bào duy nhất.","Có cấu tạo gồm nhiều tế bào, mỗi loại tế bào thực hiện một chức năng riêng nhưng phối hợp với nhau thực hiện các quá trình sống của cơ thể.","Chỉ có ở các loài vi khuẩn và nguyên sinh vật.","Không cần thực hiện quá trình hô hấp và bài tiết."],1],
+["Sinh vật nào sau đây là cơ thể đa bào?",["Trùng biến hình.","Vi khuẩn uốn ván.","Cây hoa mai.","Nấm men bánh mì."],2]
+],
+p2:[
+[["Khí carbon dioxide có thể hoà tan trong nước khi nén ở áp suất cao để tạo thành dung dịch nước ngọt có gas.",true],
+ ["Khi hoà tan hoàn toàn đường vào nước, nước là dung môi còn nước đường thu được là dung dịch.",true],
+ ["Sau khi khuấy đều một thìa đường vào cốc nước lọc, hỗn hợp nước đường thu được là hỗn hợp không đồng nhất.",false],
+ ["Muốn hoà tan đường nhanh vào nước, ta nên dùng nước nóng và khuấy đều.",true]],
+[["Nước phù sa và nước bột sắn dây là các ví dụ về huyền phù.",true],
+ ["Hỗn hợp dầu ăn và nước khi được khuấy trộn tạo thành nhũ tương.",true],
+ ["Huyền phù và nhũ tương đều là các hỗn hợp đồng nhất và luôn trong suốt.",false],
+ ["Khi để yên một thời gian, các hạt chất rắn trong huyền phù có xu hướng lắng dần xuống đáy.",true]],
+[["Tất cả các cơ thể sinh vật (thực vật, động vật, con người,...) đều được cấu tạo từ tế bào.",true],
+ ["Tế bào có thể thực hiện đầy đủ các quá trình sống cơ bản như sinh trưởng, hấp thụ chất dinh dưỡng, hô hấp, cảm ứng, bài tiết và sinh sản.",true],
+ ["Từ 1 tế bào ban đầu phân chia liên tiếp 4 lần sẽ tạo ra 15 tế bào con.",false]],
+[["Hầu hết tế bào có kích thước rất nhỏ bé nên cần dùng kính hiển vi mới quan sát được.",true],
+ ["Cây ngô (cơ thể đa bào) lớn lên chủ yếu là nhờ sự tăng lên về kích thước và số lượng tế bào trong cơ thể.",true],
+ ["Khi cơ thể người trưởng thành và ngừng cao thêm, tất cả các tế bào trong cơ thể đều ngừng sinh sản hoàn toàn.",false],
+ ["Nhờ sự sinh sản của tế bào mà cơ thể có các tế bào mới để thay thế cho các tế bào già, tế bào chết và tế bào bị tổn thương.",true]]
+]}
+];
+
+/* ============ CHƯƠNG TRÌNH ============ */
+const $=s=>document.querySelector(s);
+const rg=n=>[...Array(n).keys()];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let sub,S;
+const key=()=>"ontap6a5:"+sub.id;
+const save=()=>{try{localStorage.setItem(key(),JSON.stringify(S))}catch(e){}};
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2600)};
+
+function resetOrder(){
+  S.q1=rg(sub.p1.length);S.q2=rg(sub.p2.length);S.o={};S.s={};
+  sub.p1.forEach((q,i)=>S.o["a"+i]=rg(q[1].length));
+  sub.p2.forEach((q,i)=>S.s["b"+i]=rg(q.length));
+}
+function fresh(){S={ans:{},sub:false,only:null};resetOrder()}
+
+function home(){
+  $("#quiz").classList.add("hide");$("#home").classList.remove("hide");
+  $("#cards").innerHTML=SUBJECTS.map(s=>{
+    let d=false;try{const v=JSON.parse(localStorage.getItem("ontap6a5:"+s.id));d=v&&!v.sub&&Object.keys(v.ans).length>0}catch(e){}
+    return `<button class="card" data-sub="${s.id}"><b>${s.icon} ${s.name}</b><span>${s.desc}</span><br>${d?'<span class="tag">Đang làm dở</span>':''}</button>`}).join("");
+  scrollTo(0,0);
+}
+function open(id){
+  sub=SUBJECTS.find(s=>s.id===id);S=null;
+  try{const v=JSON.parse(localStorage.getItem(key()));
+    if(v&&v.q1&&v.q1.length===sub.p1.length&&v.q2.length===sub.p2.length&&v.o&&v.s&&v.ans)S=v}catch(e){}
+  if(!S)fresh();
+  $("#home").classList.add("hide");$("#quiz").classList.remove("hide");
+  $("#qt").textContent=sub.name;$("#grid").classList.remove("open");
+  render();scrollTo(0,0);
+}
+
+const allIds=()=>[...S.q1.map(i=>"a"+i),...S.q2.map(i=>"b"+i)];
+const vis=()=>allIds().filter(id=>!S.only||S.only.includes(id));
+const idx=id=>+id.slice(1);
+const numOf=id=>id[0]=="a"?S.q1.indexOf(idx(id))+1:sub.p1.length+S.q2.indexOf(idx(id))+1;
+const done=id=>id[0]=="a"?S.ans[id]!==undefined:sub.p2[idx(id)].every((_,k)=>S.ans[id+"."+k]!==undefined);
+const good=id=>id[0]=="a"?S.ans[id]===sub.p1[idx(id)][2]:sub.p2[idx(id)].every((q,k)=>S.ans[id+"."+k]===q[1]);
+
+function qh(id){
+  const i=idx(id),n=numOf(id);let h;
+  if(id[0]=="a"){
+    const q=sub.p1[i],a=S.ans[id];
+    h=`<h3><b>Câu ${n}.</b> ${q[0]}</h3>`+S.o[id].map((oi,p)=>{
+      let c="o";if(a===oi)c+=" sel";
+      if(S.sub){if(oi===q[2])c+=" ok";else if(a===oi)c+=" no"}
+      return `<button class="${c}" data-k="${id}" data-v="${oi}"><i>${"ABCDEF"[p]}</i><span>${q[1][oi]}</span></button>`}).join("");
+  }else{
+    const q=sub.p2[i];
+    h=`<h3><b>Câu ${n}.</b> Chọn ĐÚNG hoặc SAI cho mỗi ý:</h3>`+S.s[id].map((si,p)=>{
+      const k=id+"."+si,a=S.ans[k],r=q[si][1];
+      return `<div class="r${S.sub?(a===r?" ok":" no"):""}"><p><b>${"abcdef"[p]})</b> ${q[si][0]}</p><div class="tf">`+
+        [true,false].map(v=>`<button class="o${a===v?" sel":""}${S.sub&&r===v?" ok":""}${S.sub&&a===v&&r!==v?" no":""}" data-k="${k}" data-v="${+v}">${v?"Đúng":"Sai"}</button>`).join("")+`</div></div>`}).join("");
+  }
+  return `<section class="q${S.sub?(good(id)?" good":" bad"):""}" id="q${id}">${h}</section>`;
+}
+
+function grade(){
+  const w=[],r=[];let a1=0,t1=0,a2=0,t2=0;
+  vis().forEach(id=>{
+    const n=numOf(id),i=idx(id);
+    if(id[0]=="a"){t1++;if(S.ans[id]===sub.p1[i][2]){a1++;r.push("Câu "+n)}else w.push([id,"Câu "+n])}
+    else{const bad=[];
+      S.s[id].forEach((si,p)=>{t2++;if(S.ans[id+"."+si]===sub.p2[i][si][1])a2++;else bad.push("abcdef"[p])});
+      if(bad.length)w.push([id,`Câu ${n} (ý ${bad.join(", ")})`]);else r.push("Câu "+n)}
+  });
+  return{w,r,a1,t1,a2,t2};
+}
+
+function render(){
+  const v=vis(),v1=v.filter(i=>i[0]=="a"),v2=v.filter(i=>i[0]=="b");
+  let h="";
+  if(S.sub){
+    const g=grade();
+    h+=`<div class="res"><h2>Kết quả</h2>`+
+      (g.t1?`<p>Phần I: đúng <b>${g.a1}/${g.t1}</b> câu</p>`:"")+
+      (g.t2?`<p>Phần II: đúng <b>${g.a2}/${g.t2}</b> ý</p>`:"")+
+      (g.w.length?"":`<p><b>Em làm đúng tất cả. Giỏi lắm! 🎉</b></p>`)+
+      `<h4 class="g">Câu đúng (${g.r.length})</h4><div class="chips">${g.r.map(x=>`<span class="chip">${x}</span>`).join("")||"<span class='sc'>Chưa có</span>"}</div>`+
+      `<h4 class="rd">Câu sai (${g.w.length})</h4><div class="chips">${g.w.map(x=>`<button class="chip w" data-go="${x[0]}">${x[1]}</button>`).join("")||"<span class='sc'>Không có</span>"}</div>`+
+      `<p class="sc" style="margin-top:10px">Bấm vào câu sai để xem đáp án đúng. Ô xanh là đáp án đúng, ô đỏ là em đã chọn sai.</p>`+
+      `<div class="row" style="margin-top:8px">${g.w.length?`<button class="btn p" id="rt">Làm lại các câu sai</button>`:""}<button class="btn" id="rs2">Làm lại từ đầu</button></div></div>`;
+  }else if(S.only){
+    h+=`<div class="note">Đang làm lại <b>${S.only.length}</b> câu sai. <button class="btn" id="all">Xem tất cả câu</button></div>`;
+  }
+  if(v1.length)h+=`<h2 class="ph">I. Trắc nghiệm nhiều lựa chọn</h2>`+v1.map(qh).join("");
+  if(v2.length)h+=`<h2 class="ph">II. Trắc nghiệm đúng / sai</h2>`+v2.map(qh).join("");
+  if(!S.sub)h+=`<button class="btn p big" id="sb">Nộp bài</button>`;
+  $("#app").innerHTML=h;
+  document.querySelectorAll(".sh").forEach(b=>b.disabled=S.sub);
+  bar();
+}
+
+function bar(){
+  const v=vis(),d=v.filter(done).length;
+  $("#cnt").textContent=`Đã làm ${d}/${v.length}`;
+  $("#fill").style.width=(v.length?d/v.length*100:0)+"%";
+  $("#nx").classList.toggle("hide",S.sub);
+  $("#grid").innerHTML=v.map(id=>{
+    let c="n";if(S.sub)c+=good(id)?" ok":" no";else if(done(id))c+=" dn";
+    return `<button class="${c}" data-go="${id}">${numOf(id)}</button>`}).join("");
+}
+
+function go(id){
+  $("#grid").classList.remove("open");
+  const e=$("#q"+id);if(!e)return;
+  e.scrollIntoView({behavior:"smooth",block:"start"});
+  e.classList.add("flash");setTimeout(()=>e.classList.remove("flash"),1300);
+}
+function nextUn(){
+  const u=vis().find(id=>!done(id));
+  u?go(u):toast("Em đã làm hết các câu. Kéo xuống cuối trang để Nộp bài.");
+}
+function submit(){
+  const un=vis().filter(id=>!done(id));
+  if(un.length&&!confirm(`Còn ${un.length} câu chưa làm. Em vẫn muốn nộp bài?`)){go(un[0]);return}
+  S.sub=true;save();render();scrollTo({top:0,behavior:"smooth"});
+}
+function retry(){
+  const ids=[...new Set(grade().w.map(x=>x[0]))];
+  ids.forEach(id=>{
+    if(id[0]=="a")delete S.ans[id];
+    else sub.p2[idx(id)].forEach((q,k)=>{if(S.ans[id+"."+k]!==q[1])delete S.ans[id+"."+k]});
+  });
+  S.only=ids;S.sub=false;save();render();scrollTo(0,0);
+}
+function restart(){
+  if(!confirm("Xoá toàn bộ bài đã làm và làm lại từ đầu?"))return;
+  S.ans={};S.sub=false;S.only=null;save();render();scrollTo(0,0);
+}
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.sub)return open(t.dataset.sub);
+  if(t.dataset.go)return go(t.dataset.go);
+  if(t.dataset.k&&S&&!S.sub){
+    const k=t.dataset.k,v=t.dataset.v;
+    S.ans[k]=k.includes(".")?v==="1":+v;save();
+    const id=k.split(".")[0];$("#q"+id).outerHTML=qh(id);bar();return;
+  }
+  switch(t.id){
+    case"back":return home();
+    case"nx":return nextUn();
+    case"gb":return $("#grid").classList.toggle("open");
+    case"sq":S.q1=shuf(S.q1);S.q2=shuf(S.q2);save();return render();
+    case"so":for(const k in S.o)S.o[k]=shuf(S.o[k]);for(const k in S.s)S.s[k]=shuf(S.s[k]);save();return render();
+    case"df":{const a=S.ans,s=S.sub,o=S.only;resetOrder();S.ans=a;S.sub=s;S.only=o;save();return render()}
+    case"rs":case"rs2":return restart();
+    case"sb":return submit();
+    case"rt":return retry();
+    case"all":S.only=null;save();return render();
+  }
+});
+home();
+</script>
+</body>
+</html>
