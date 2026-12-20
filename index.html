@@ -55,6 +55,8 @@ button.chip{cursor:pointer}.chip.w{border-color:var(--no);color:var(--no)}
 .note{background:color-mix(in srgb,var(--p) 12%,var(--c));border-radius:10px;padding:10px 12px;margin:10px 0}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--t);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9;max-width:90%;text-align:center}
 #toast.on{opacity:1}
+.q blockquote{margin:0 0 10px;padding:8px 12px;border-left:4px solid var(--p);background:var(--bg);border-radius:6px;font-style:italic}
+h3.gh{font-size:1rem;margin:16px 0 0;color:var(--p)}
 button:focus-visible{outline:3px solid var(--p);outline-offset:2px}
 .hide{display:none}
 </style>
@@ -88,6 +90,7 @@ button:focus-visible{outline:3px solid var(--p);outline-offset:2px}
     <button class="btn sh" id="df">Về mặc định</button>
     <button class="btn" id="rs">Làm lại từ đầu</button>
   </div>
+  <div class="row tb hide" id="gf"></div>
   <div id="app"></div>
 </div>
 
@@ -100,6 +103,7 @@ button:focus-visible{outline:3px solid var(--p);outline-offset:2px}
  - id: tên không dấu, không trùng môn khác
  - p1 (Phần I): ["Câu hỏi", ["A","B","C","D"], vị trí đáp án đúng (0=A, 1=B, 2=C, 3=D)]
  - p2 (Phần II): mỗi câu là một danh sách các ý: ["Nội dung ý", true nếu ĐÚNG / false nếu SAI]
+- Có thể thêm: p3 (cùng dạng p1); phần tử thứ 4 của câu p1 = nhóm (vd "ls"); câu p2 dạng {g:nhóm, t:"đoạn tư liệu", s:[...]}; groups:{ls:"Lịch sử"}; t:["Dạng 1|Tên","Dạng 2|Tên"]
 */
 const SUBJECTS=[
 {id:"khoa-hoc",name:"Khoa học",icon:"🔬",desc:"Đề cương – Trắc nghiệm (Phần I và II)",
@@ -152,23 +156,158 @@ p2:[
  ["Khi cơ thể người trưởng thành và ngừng cao thêm, tất cả các tế bào trong cơ thể đều ngừng sinh sản hoàn toàn.",false],
  ["Nhờ sự sinh sản của tế bào mà cơ thể có các tế bào mới để thay thế cho các tế bào già, tế bào chết và tế bào bị tổn thương.",true]]
 ]}
+,
+{id:"gdcd",name:"Giáo dục công dân",icon:"🤝",desc:"Siêng năng, kiên trì – Tôn trọng sự thật – Tự lập",
+t:["Dạng 1|Trắc nghiệm nhiều lựa chọn","Dạng 2|Trắc nghiệm đúng / sai"],
+p1:[
+["Đức tính của con người biểu hiện ở sự cần cù, tự giác, miệt mài, làm việc thường xuyên, đều đặn được gọi là gì?",["Kiên trì.","Siêng năng.","Tự lập.","Trung thực."],1],
+["Sự quyết tâm làm đến cùng dù gặp khó khăn, trở ngại là biểu hiện của phẩm chất nào?",["Siêng năng.","Tiết kiệm.","Kiên trì.","Khiêm tốn."],2],
+["Hành vi nào sau đây thể hiện sự siêng năng, kiên trì trong học tập?",["Chỉ học bài khi sắp đến ngày kiểm tra.","Gặp bài toán khó liền chép lời giải của bạn.","Mỗi tối đều dành 2 tiếng tự ôn bài và quyết tâm giải bằng được bài khó.","Làm bài tập qua loa cho xong để đi chơi điện tử."],2],
+["Câu tục ngữ nào dưới đây khuyên con người về đức tính siêng năng, kiên trì?",["Cây ngay không sợ chết đứng.","Có công mài sắt, có ngày nên kim.","Đói cho sạch, rách cho thơm.","Giấy rách phải giữ lấy lề."],1],
+["Trái với siêng năng, kiên trì là biểu hiện nào sau đây?",["Cần cù, chịu khó.","Lười biếng, dễ nản lòng, bỏ cuộc giữa chừng.","Dũng cảm nhận lỗi.","Tự tin, chủ động."],1],
+["Việc rèn luyện đức tính siêng năng, kiên trì mang lại ý nghĩa nào sau đây?",["Giúp con người gặp nhiều may mắn mà không cần nỗ lực.","Giúp con người vượt qua thử thách, đạt được thành công trong cuộc sống.","Giúp con người được miễn làm các công việc nặng nhọc.","Giúp con người luôn dựa dẫm được vào sự giúp đỡ của người khác."],1],
+["Suy nghĩ, nói và làm theo đúng sự thật, bảo vệ sự thật được gọi là gì?",["Tôn trọng sự thật.","Tự lập.","Siêng năng.","Khoan dung."],0],
+["Hành vi nào dưới đây thể hiện tôn trọng sự thật?",["Nói dối bố mẹ bị mất tiền để mua đồ chơi.","Bao che cho bạn thân khi bạn đi học muộn.","Dũng cảm nhận lỗi với cô giáo khi lỡ làm vỡ chậu cây của lớp.","Thêu dệt chuyện không có thật về bạn cùng lớp."],2],
+["Vì sao chúng ta cần phải tôn trọng sự thật?",["Vì giúp bản thân che giấu được những khuyết điểm cá nhân.","Vì giúp nâng cao phẩm giá bản thân và xây dựng lòng tin với mọi người.","Vì giúp bản thân luôn được nhận phần thưởng từ thầy cô.","Vì giúp tránh phải chịu trách nhiệm trước mọi sai lầm."],1],
+["Khi phát hiện bạn cùng bàn quay cóp tài liệu trong giờ kiểm tra, em nên lựa chọn cách ứng xử nào để thể hiện sự tôn trọng sự thật?",["Im lặng coi như không biết để giữ tình bạn.","Cổ vũ bạn chép nhanh kẻo giáo viên phát hiện.","Nhắc nhở bạn dừng lại và trao đổi thẳng thắn với bạn sau giờ học.","Chép bài cùng bạn để cả hai đều đạt điểm cao."],2],
+["Câu tục ngữ nào sau đây nói về tôn trọng sự thật?",["Thuốc đắng dã tật, sự thật mất lòng.","Kiến tha lâu cũng đầy tổ.","Nước chảy đá mòn.","Học thầy không tày học bạn."],0],
+["Hành vi nào sau đây trái với tôn trọng sự thật?",["Phản ánh đúng tình hình học tập của tổ với giáo viên chủ nhiệm.","Xuyên tạc lời nói của người khác để gây hiểu lầm.","Thẳng thắn góp ý khi bạn mắc khuyết điểm.","Trả lại đồ vật nhặt được cho người đánh mất."],1],
+["Tự làm lấy, tự giải quyết công việc của mình, tự lo liệu, tạo dựng cho cuộc sống của mình mà không trông chờ, dựa dẫm vào người khác là nội dung của khái niệm nào?",["Kiên trì.","Tôn trọng sự thật.","Tự lập.","Tự trọng."],2],
+["Biểu hiện nào sau đây thể hiện tính tự lập của học sinh lớp 6?",["Sáng nào cũng đợi mẹ gọi dậy và chuẩn bị sẵn quần áo, sách vở.","Tự đặt đồng hồ báo thức, tự vệ sinh cá nhân và chuẩn bị đồ dùng học tập.","Luôn nhờ anh chị làm hộ bài tập về nhà.","Không dám tự quyết định việc gì nếu chưa có bố mẹ làm thay."],1],
+["Trái với tính tự lập là biểu hiện nào dưới đây?",["Chủ động, tự tin.","Ỷ lại, dựa dẫm, phụ thuộc vào người khác.","Cần cù, chăm chỉ.","Thẳng thắn, trung thực."],1],
+["Người có tính tự lập sẽ nhận được điều gì trong cuộc sống?",["Luôn được người khác làm thay mọi việc khó khăn.","Tự tin, bản lĩnh vững vàng, dễ thành công và được mọi người kính trọng.","Không bao giờ gặp phải bất kì thất bại nào.","Trở nên tách biệt, không cần hợp tác với ai."],1],
+["Để rèn luyện tính tự lập, học sinh cần làm gì?",["Từ chối mọi lời khuyên của cha mẹ và thầy cô.","Chủ động tự làm những công việc vừa sức của bản thân hằng ngày.","Chỉ làm những việc mình thích, việc khó nhờ người thân làm hộ.","Chờ đến khi trưởng thành mới bắt đầu học cách tự lập."],1],
+["Bạn H bị ốm nghỉ học hai ngày. Sau khi đi học trở lại, H chủ động mượn vở của bạn để chép bài đầy đủ và nhờ thầy cô giảng lại phần chưa hiểu. Việc làm của H thể hiện phẩm chất nào?",["Chỉ thể hiện sự tôn trọng sự thật.","Thể hiện sự siêng năng, kiên trì và tính tự lập trong học tập.","Thể hiện sự ỷ lại vào bạn bè và thầy cô.","Thể hiện tính bảo thủ, không chịu tiếp thu."],1],
+["Nhận định nào sau đây là ĐÚNG khi bàn về mối quan hệ giữa siêng năng, kiên trì và tự lập?",["Người tự lập thì không cần phải rèn luyện sự siêng năng, kiên trì.","Siêng năng, kiên trì và tự lập bổ trợ cho nhau, giúp con người thành công.","Chỉ người lớn mới cần tự lập, còn học sinh chỉ cần siêng năng.","Siêng năng và tự lập là hai phẩm chất hoàn toàn đối lập nhau."],1],
+["Trong buổi sinh hoạt lớp, bạn M nhận lỗi vì đã làm mất quyển sổ đầu bài của lớp chứ không đổ lỗi cho bạn trực nhật hôm đó. Hành động của bạn M thể hiện phẩm chất nào?",["Siêng năng, kiên trì.","Tôn trọng sự thật.","Tiết kiệm.","Yêu thiên nhiên."],1]
+],
+p2:[
+{t:"Siêng năng và kiên trì là hai phẩm chất đạo đức quý báu của con người. Siêng năng giúp chúng ta duy trì thói quen làm việc đều đặn mỗi ngày, còn kiên trì tiếp thêm sức mạnh để chúng ta không gục ngã trước thất bại.",s:[
+["Siêng năng chỉ cần thiết trong học tập, không cần thiết trong lao động chân tay.",false],
+["Kiên trì giúp con người giữ vững quyết tâm để hoàn thành mục tiêu dù gặp trở ngại.",true],
+["Người có tính siêng năng thường làm việc tự giác, miệt mài và đều đặn.",true],
+["Chỉ những người có năng khiếu bẩm sinh mới cần rèn luyện sự kiên trì.",false]]},
+{t:"Mỗi tối, bạn Nam đều tự giác ngồi vào bàn học lúc 19 giờ 30 phút. Khi gặp bài tập tiếng Anh khó, Nam không vội tra đáp án trên mạng mà tự tra từ điển, xem lại cấu trúc ngữ pháp để tự làm. Hôm nào chưa làm xong, Nam quyết tâm hoàn thành vào sáng sớm hôm sau.",s:[
+["Việc làm của bạn Nam thể hiện cả đức tính siêng năng và kiên trì.",true],
+["Bạn Nam làm như vậy là mất thời gian, không hiệu quả bằng việc chép đáp án có sẵn.",false],
+["Thói quen tự giác học tập đúng giờ của Nam là biểu hiện của tính tự lập.",true],
+["Học sinh lớp 6 nên học tập tinh thần tự giải quyết bài khó của bạn Nam.",true]]},
+{t:"Tôn trọng sự thật là nền tảng để xây dựng niềm tin và sự công bằng trong gia đình, nhà trường cũng như toàn xã hội.",s:[
+["Tôn trọng sự thật là suy nghĩ, nói và làm theo đúng sự thật, bảo vệ sự thật.",true],
+["Trong mọi trường hợp, nói dối để che giấu lỗi lầm cho bản thân là việc làm nên khuyến khích.",false],
+["Dũng cảm nhận khuyết điểm khi làm sai là biểu hiện của người tôn trọng sự thật.",true],
+["Tôn trọng sự thật giúp con người nâng cao phẩm giá và được mọi người tin yêu.",true]]},
+{t:"Trong giờ ra chơi, Minh vô tình đá bóng làm vỡ cửa kính phòng học. Lúc đó không có ai nhìn thấy. Khi cô giáo chủ nhiệm hỏi cả lớp ai đã làm vỡ kính, Minh đã đứng dậy thành thật nhận lỗi và xin phép được cùng gia đình khắc phục hậu quả.",s:[
+["Hành động của Minh thể hiện sự dũng cảm và tôn trọng sự thật.",true],
+["Minh nên giữ im lặng vì không có ai nhìn thấy, như vậy sẽ tránh bị phê bình.",false],
+["Việc dám nhận lỗi và sửa lỗi giúp Minh nhận được sự cảm thông, tin tưởng từ thầy cô và bạn bè.",true],
+["Tôn trọng sự thật chỉ cần thực hiện khi có người giám sát.",false]]},
+{t:"Tự lập không có nghĩa là tách biệt khỏi mọi người, mà là ý thức tự chịu trách nhiệm với công việc và cuộc sống của chính mình.",s:[
+["Tự lập là tự làm lấy, tự giải quyết công việc của mình, không trông chờ, dựa dẫm vào người khác.",true],
+["Học sinh lớp 6 còn nhỏ nên mọi việc sinh hoạt cá nhân đều cần bố mẹ làm giúp.",false],
+["Người có tính tự lập sẽ tự tin, bản lĩnh và dễ đạt được thành công trong cuộc sống.",true],
+["Biết nhờ thầy cô giảng lại bài sau khi đã tự suy nghĩ mà chưa hiểu không phải là ỷ lại.",true]]},
+{t:"Lan được bố mẹ chiều chuộng từ nhỏ nên việc gì cũng đợi mẹ nhắc nhở. Quần áo Lan thay ra không tự giặt, góc học tập bừa bộn cũng để mẹ dọn. Khi tham gia trại hè cùng lớp, Lan lúng túng vì không tự chăm sóc được bản thân.",s:[
+["Bạn Lan là người có biểu hiện thiếu tính tự lập.",true],
+["Sự lúng túng của Lan khi đi trại hè là hậu quả của thói quen ỷ lại, dựa dẫm vào gia đình.",true],
+["Bố mẹ làm thay mọi việc cho Lan là cách tốt nhất để giúp Lan học giỏi.",false],
+["Lan cần tập tự làm những công việc cá nhân hằng ngày để rèn luyện tính tự lập.",true]]},
+{t:"Môi trường học đường là nơi giúp học sinh rèn luyện toàn diện cả tri thức lẫn các phẩm chất đạo đức như siêng năng, trung thực và tự lập.",s:[
+["Tự làm bài kiểm tra, chấp nhận điểm thấp nếu chưa học kĩ hơn là quay cóp để lấy điểm cao là tôn trọng sự thật.",true],
+["Lập kế hoạch ôn tập trước kì thi một tháng và thực hiện đều đặn mỗi ngày là biểu hiện của siêng năng.",true],
+["Đổ lỗi cho hoàn cảnh mỗi khi bị điểm kém là biểu hiện của người có tính tự lập.",false],
+["Tích cực tham gia trực nhật lớp đầy đủ, không đùn đẩy công việc cho bạn là biểu hiện của sự siêng năng và trách nhiệm.",true]]},
+{t:"Mỗi phẩm chất đạo đức đều có vai trò riêng nhưng luôn gắn bó mật thiết, giúp học sinh hoàn thiện nhân cách.",s:[
+["Siêng năng, kiên trì giúp con người vượt qua khó khăn; tự lập giúp con người đứng vững trên đôi chân của mình.",true],
+["Nếu đã là người tôn trọng sự thật thì không cần phải rèn luyện tính tự lập.",false],
+["Nói dối bố mẹ về điểm số để bố mẹ vui lòng là biểu hiện của lòng hiếu thảo và tôn trọng sự thật.",false],
+["Rèn luyện tốt cả ba phẩm chất trên giúp học sinh trở thành người có ích cho gia đình và xã hội.",true]]}
+]},
+{id:"ls-dl",name:"Lịch sử và Địa lí",icon:"🌏",desc:"Ôn tập kiểm tra giữa kì 1 – Khối 6",
+groups:{ls:"Lịch sử",dl:"Địa lí"},
+p1:[
+["Tên gọi Lưỡng Hà là:",["Vùng đất giữa hai con sông Ơ-phơ-rát và Ti-gơ-rơ.","Vùng đất giữa hai con sông Nin và Ti-gơ-rơ.","Vùng đất giữa sông Ấn và sông Hằng.","Vùng đất giữa hai con sông Nin và Ơ-phơ-rát."],0,"ls"],
+["Đoạn tư liệu sau miêu tả về con sông nào? “Về mùa xuân, nước sông dâng cao, mang phù sa màu mỡ bồi đắp cho vùng hạ lưu, biến vùng cửa sông trở thành đồng bằng, bờ biển của vịnh Ba Tư phải lùi xa gần 200km”.",["Sông Nin.","Sông Ti-gơ-rơ.","Sông Ơ-phơ-rát.","Sông Ti-gơ-rơ và Ơ-phơ-rát."],3,"ls"],
+["Các nhà nước thành bang ở Lưỡng Hà ra đời vào khoảng:",["Đầu thiên niên kỉ thứ I TCN.","Cuối thiên niên kỉ thứ II TCN.","Đầu thiên niên kỉ thứ III TCN.","Khoảng thiên niên kỉ thứ IV TCN."],3,"ls"],
+["Cư dân Ai Cập viết chữ trên:",["Đất sét.","Mai rùa.","Thẻ tre.","Giấy Pa-pi-rút."],3,"ls"],
+["Nhận định nào dưới đây không đúng về điều kiện tự nhiên của Ấn Độ cổ đại:",["Miền Trung và miền Nam là cao nguyên Đê-can với rừng rậm và núi hiểm trở.","Ở lưu vực sông Ấn, do tác động của gió mùa nên lượng mưa nhiều, cây cối tươi tốt.","Ấn Độ là một bán đảo ở Nam Á, có ba mặt giáp biển, nằm trên trục đường biển từ Tây sang Đông.","Phía nam là các đồng bằng sông Ấn và sông Hằng rộng lớn."],3,"ls"],
+["Nền văn minh Ấn Độ cổ đại hình thành gắn liền với hai con sông:",["Hoàng Hà và Trường Giang.","Sông Ti-gơ-rơ và sông Ơ-phơ-rát.","Sông Ấn và sông Hằng.","Sông Nin và sông Ti-gơ-rơ."],2,"ls"],
+["Người A-ri-a từ vùng Trung Á tràn vào miền Bắc Ấn Độ và thành lập nên một số nhà nước vào:",["Khoảng giữa thiên niên kỉ thứ II TCN.","Khoảng đầu thiên niên kỉ thứ II TCN.","Khoảng cuối thiên niên kỉ thứ II TCN.","Khoảng giữa thiên niên kỉ thứ III TCN."],0,"ls"],
+["Người Đra-vi-đa thành đẳng cấp thứ tư (Su-đra) trong chế độ đẳng cấp Vác-na dựa trên sự phân biệt về:",["Tôn giáo.","Nghề nghiệp.","Chủng tộc, màu da.","Văn hóa, phong tục."],2,"ls"],
+["Điều kiện tự nhiên lớn nhất có tác động đến sự hình thành và phát triển của nền văn minh Hy Lạp và La Mã là:",["Có nhiều vịnh, hải cảng.","Có nhiều đồng bằng rộng lớn.","Hệ động, thực vật đa dạng, phong phú.","Khí hậu khô nóng."],0,"ls"],
+["Với nhiều vịnh, hải cảng là điều kiện đặc biệt thuận lợi để cư dân Hy Lạp và La Mã cổ đại phát triển ngành kinh tế:",["Nông nghiệp trồng lúa nước.","Thủ công nghiệp.","Nông nghiệp trồng cây lâu năm.","Thương nghiệp đường biển."],3,"ls"],
+["Vai trò của Óc-ta-vi-út trong nhà nước La Mã cổ đại:",["Nắm trong tay mọi quyền hành, như một hoàng đế.","Đại diện cho vương quyền trong nhà nước.","Chỉ tồn tại về hình thức.","Thực hiện các quyền hành pháp và lập pháp."],0,"ls"],
+["Về văn học, người Hy Lạp cổ đại đã sáng tạo ra tác phẩm nổi tiếng:",["Kinh thi.","Sử thi Ra-ma-y-a-na.","Sử thi Ma-ha-bha-ra-ta.","I-li-át và Ô-đi-xê."],3,"ls"],
+["Ngày nào sau đây được gọi là ngày Hạ chí ở Bán cầu Bắc?",["Ngày 23/9","Ngày 22/12","Ngày 22/6","Ngày 21/3"],2,"dl"],
+["Thời gian để Trái Đất hoàn thành một vòng chuyển động quanh Mặt Trời trên quỹ đạo là bao lâu?",["365 ngày 6 giờ.","27,3 ngày.","24 giờ.","360 ngày."],0,"dl"],
+["Vào ngày nào trong năm ở hai nửa bán cầu đều nhận được một lượng ánh sáng và nhiệt như nhau?",["Ngày 22/6 và ngày 22/12.","Ngày 21/3 và ngày 23/9.","Ngày 21/6 và ngày 23/12.","Ngày 22/3 và ngày 22/9."],1,"dl"],
+["Ngày đông chí ở bán cầu Bắc tương ứng với mốc thời gian nào trên quỹ đạo của Trái Đất quanh Mặt Trời?",["Ngày 22 tháng 12.","Ngày 22 tháng 6.","Ngày 21 tháng 3.","Ngày 23 tháng 9."],0,"dl"],
+["Khi di chuyển, hai mảng kiến tạo thường tiếp xúc với nhau theo hai cách chủ yếu nào?",["Xô vào nhau và tách xa nhau.","Nâng lên và hạ xuống.","Xoay tròn và đứng yên.","Trượt lên trên và chìm xuống đáy nhân."],0,"dl"],
+["Cấu tạo của Trái Đất gồm mấy lớp?",["3 lớp.","5 lớp.","7 lớp.","9 lớp."],0,"dl"],
+["Lớp nào của Trái Đất có độ dày mỏng nhất nhưng có vai trò quan trọng nhất đối với đời sống con người?",["Vỏ Trái Đất.","Nhân ngoài","Lớp man-ti.","Nhân trong."],0,"dl"],
+["Mảng kiến tạo nào sau đây là mảng lớn duy nhất chỉ gồm vỏ đại dương:",["Mảng Ấn Độ - Ô-xtrây-li-a","Mảng Thái Bình Dương","Mảng Nam Cực","Mảng Bắc Mỹ"],1,"dl"],
+["Trên bề mặt lục địa có bốn dạng địa hình chính là:",["Núi, đồi, cao nguyên và đồng bằng","Núi lửa, sông ngòi, hồ và đồng bằng","Vịnh, bán đảo, quần đảo và cao nguyên","Thung lũng, hẻm vực, đồi và đồng bằng"],0,"dl"],
+["Dạng địa hình nào nhô cao rõ rệt trên mặt đất, thường có độ cao trên 500m so với mực nước biển, gồm có đỉnh núi, sườn núi và chân núi?",["Đồi","Núi","Cao nguyên","Đồng bằng"],1,"dl"],
+["Cao nguyên là dạng địa hình có đặc điểm bề mặt như thế nào?",["Bề mặt tương đối bằng phẳng hoặc gợn sóng, có sườn dốc.","Sườn dốc dựng đứng, đỉnh nhọn và thung lũng sâu.","Bề mặt hoàn toàn nhấp nhô, đỉnh tròn thoải.","Bề mặt thấp, bằng phẳng, độ cao dưới 200 m."],0,"dl"],
+["Khoáng sản năng lượng (nhiên liệu) là những khoáng sản chủ yếu dùng để làm gì?",["Cung cấp nhiệt năng, điện năng.","Luyện kim đen và kim loại màu.","Sản xuất phân bón hóa học.","Làm vật liệu xây dựng thông thường."],0,"dl"]
+],
+p2:[
+{g:"ls",t:"Bán đảo Ấn Độ nằm ở khu vực Nam Á, có ba mặt giáp biển và nằm trên trục đường biển từ tây sang đông. Phía bắc là những dãy núi cao, hiểm trở, được bao bọc bởi dãy núi Hi-ma-lay-a; ở vùng Trung Ấn, dãy Vin-đi-a chia địa hình thành hai khu vực Bắc Ấn và Nam Ấn. Vùng Bắc Ấn gồm đồng bằng sông Ấn và sông Hằng: lưu vực sông Ấn có khí hậu khô nóng, mưa ít do tác động của sa mạc Tha, còn lưu vực sông Hằng có đất đai màu mỡ hơn và lượng mưa đều nhờ gió mùa, không có sa mạc. Cư dân Ấn Độ cổ đại sinh sống chủ yếu ở lưu vực hai con sông này và phát triển nông nghiệp với hai ngành sản xuất chính là trồng trọt và chăn nuôi.",s:[
+["Bán đảo Ấn Độ nằm ở khu vực Nam Á, có ba mặt giáp biển và nằm trên trục đường biển từ tây sang đông. (NB)",true],
+["Hai ngành sản xuất nông nghiệp chính của cư dân Ấn Độ cổ đại là thủ công nghiệp và thương nghiệp. (NB)",false],
+["Địa hình Ấn Độ cổ đại có sự phân hóa tự nhiên thành hai khu vực Bắc Ấn và Nam Ấn là do sự ngăn cách của dãy núi Hi-ma-lay-a. (TH)",false],
+["Lưu vực sông Hằng có điều kiện thuận lợi hơn cho phát triển nông nghiệp so với lưu vực sông Ấn nhờ đất đai màu mỡ và lượng mưa đều đặn. (TH)",true],
+["Khí hậu khô nóng và lượng mưa ít ở lưu vực sông Ấn chịu tác động trực tiếp từ sự tồn tại của sa mạc Tha. (TH)",true],
+["Vị trí ba mặt giáp biển và nằm trên trục đường biển từ tây sang đông tạo điều kiện thuận lợi để Ấn Độ cổ đại giao lưu kinh tế, văn hóa với bên ngoài. (TH)",true],
+["Nếu điều kiện khí hậu ở lưu vực sông Ấn và sông Hằng thay đổi theo hướng khô hạn kéo dài, hoạt động sản xuất nông nghiệp của cư dân Ấn Độ cổ đại sẽ gặp nhiều khó khăn, đặc biệt là trồng trọt. (VD)",true],
+["Việc cư dân Ấn Độ cổ đại tập trung sinh sống ở lưu vực sông Ấn và sông Hằng cho thấy con người đã biết lựa chọn và khai thác những khu vực có nguồn nước, đất đai phù hợp để duy trì cuộc sống và phát triển sản xuất. (VD)",true]]},
+{g:"ls",t:"Cư dân Hy Lạp và La Mã cổ đại đã đạt được nhiều thành tựu văn hóa rực rỡ, có giá trị lâu dài đối với nhân loại. Trên cơ sở tiếp thu lịch của người Ai Cập cổ đại, người La Mã đã tính được một năm có 365 ngày và 6 giờ, định ra một tháng lần lượt có 30 và 31 ngày, riêng tháng Hai có 28 ngày. Họ cũng sáng tạo ra hệ chữ cái gồm 20 chữ, sau đó thêm 6 chữ nữa để trở thành hệ thống chữ cái hoàn chỉnh như ngày nay (hệ chữ cái La-tinh). Về khoa học, nhiều định lí, định luật của các nhà khoa học Hy Lạp – La Mã cổ đại vẫn còn có giá trị đến ngày nay như định lí Ta-lét, định lí Pi-ta-go, hình học Ơ-clít (Toán học), lực đẩy Ác-si-mét (Vật lí)... Ngoài ra, các lĩnh vực triết học (Pla-tôn, A-ri-xtốt), sử học (Hê-rô-đốt, Tu-xi-đít), địa lí (Stơ-ra-bôn) cũng đạt nhiều thành tựu lớn, đặt nền móng cho sự phát triển của các ngành khoa học hiện đại.",s:[
+["Việc người La Mã tiếp thu lịch của người Ai Cập cổ đại và cải tiến cách tính lịch cho thấy sự giao lưu, kế thừa thành tựu văn hóa giữa các nền văn minh cổ đại. (TH)",true],
+["Hệ chữ cái La-tinh do người La Mã sáng tạo ra đã góp phần quan trọng vào sự phát triển của chữ viết và hoạt động truyền bá tri thức của nhân loại. (TH)",true],
+["Những thành tựu khoa học của Hy Lạp – La Mã cổ đại chỉ có giá trị trong thời cổ đại, không còn ảnh hưởng đến khoa học ngày nay. (TH)",false],
+["Những thành tựu về triết học, sử học, địa lí của Hy Lạp – La Mã cổ đại đã đặt nền móng cho sự hình thành và phát triển của nhiều ngành khoa học hiện đại. (TH)",true],
+["Ác-si-mét là nhà toán học, nhà vật lí học tiêu biểu của Hy Lạp cổ đại, có nhiều đóng góp quan trọng trong lĩnh vực toán học, vật lí và khoa học kĩ thuật, với nhiều thành tựu vẫn còn giá trị ứng dụng trong học tập và đời sống hiện nay. (VD)",true],
+["Những tác phẩm lịch sử của Hê-rô-đốt và Tu-xi-đít vẫn còn giá trị trong nghiên cứu, tìm hiểu lịch sử, giúp con người hiểu rõ hơn về quá khứ và rút ra những bài học kinh nghiệm cho cuộc sống hiện nay. (VD)",true],
+["Đại hội thể thao Ô-lim-pích có nguồn gốc từ Hy Lạp cổ đại và truyền thống đó vẫn được duy trì tổ chức đến ngày nay. (VD)",true],
+["Các thành tựu văn hóa của Hy Lạp và La Mã cổ đại chỉ dừng lại ở lĩnh vực khoa học tự nhiên, không để lại dấu ấn về văn học hay địa lí. (VD)",false]]},
+{g:"dl",t:"Vỏ Trái Đất là lớp ngoài cùng, mỏng và rắn chắc. Lớp man-ti nằm bên dưới vỏ, có nhiệt độ cao. Nhân nằm ở trung tâm Trái Đất, gồm nhân ngoài ở trạng thái lỏng và nhân trong ở trạng thái rắn. Vỏ Trái Đất và phần trên cùng của lớp man-ti hợp thành thạch quyển. Thạch quyển được chia thành nhiều mảng kiến tạo luôn dịch chuyển rất chậm. Khi các mảng kiến tạo xô vào nhau, tách xa nhau hoặc trượt ngang, chúng có thể gây ra động đất, núi lửa và hình thành núi.",s:[
+["Vỏ Trái Đất là lớp ngoài cùng và rắn chắc. (NB)",true],
+["Nhân trong Trái Đất ở trạng thái lỏng. (NB)",false],
+["Sự dịch chuyển của các mảng kiến tạo là một trong những nguyên nhân gây ra động đất. (VD)",true],
+["Động đất và núi lửa không liên quan đến sự dịch chuyển của các mảng kiến tạo. (VD)",false]]},
+{g:"dl",t:"Ẩn chứa bên trong lòng đất và trên bề mặt Trái Đất là các khoáng sản — những khoáng vật và khoáng chất có ích được con người khai thác để phục vụ sản xuất và đời sống. Những nơi tập trung khoáng sản với trữ lượng và chất lượng đủ lớn để khai thác kinh tế được gọi là mỏ khoáng sản. Khoáng sản rất quý giá nhưng không phải là nguồn tài nguyên vô tận, vì vậy việc khai thác hợp lí, tiết kiệm và bảo vệ môi trường xung quanh là yêu cầu cần thiết.",s:[
+["Khoáng sản chỉ tồn tại trên bề mặt Trái Đất. (NB)",false],
+["Nơi tập trung khoáng sản được gọi là mỏ khoáng sản. (NB)",true],
+["Vì khoáng sản là nguồn tài nguyên vô tận nên con người có thể khai thác tự do mà không cần tiết kiệm. (TH)",false],
+["Con người khai thác khoáng sản nhằm đáp ứng nhu cầu của cả hoạt động sản xuất lẫn sinh hoạt đời sống. (TH)",true]]}
+],
+p3:[
+["Trái Đất chuyển động quanh Mặt Trời theo hướng nào? (TH)",["Từ Tây sang Đông.","Từ Đông sang Tây.","Từ Bắc xuống Nam.","Từ Nam lên Bắc."],0,"dl"],
+["Quỹ đạo chuyển động của Trái Đất quanh Mặt Trời có hình dạng gì? (TH)",["Elip gần tròn.","Hình tròn hoàn toàn.","Hình vuông.","Đường thẳng."],0,"dl"],
+["Vào ngày 22/6, bán cầu Bắc đang là mùa gì? (TH)",["Mùa hè.","Mùa đông.","Mùa xuân.","Mùa thu."],0,"dl"]
+]}
 ];
 
 /* ============ CHƯƠNG TRÌNH ============ */
 const $=s=>document.querySelector(s);
 const rg=n=>[...Array(n).keys()];
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-let sub,S;
+const TT=["Phần I|Trắc nghiệm nhiều lựa chọn","Phần II|Trắc nghiệm đúng / sai","Phần III|Trả lời ngắn (làm theo dạng trắc nghiệm)"];
+let sub,S,M,IT;
 const key=()=>"ontap6a5:"+sub.id;
 const save=()=>{try{localStorage.setItem(key(),JSON.stringify(S))}catch(e){}};
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2600)};
 
-function resetOrder(){
-  S.q1=rg(sub.p1.length);S.q2=rg(sub.p2.length);S.o={};S.s={};
-  sub.p1.forEach((q,i)=>S.o["a"+i]=rg(q[1].length));
-  sub.p2.forEach((q,i)=>S.s["b"+i]=rg(q.length));
+function build(){
+  IT=[];
+  sub.p1.forEach((q,i)=>IT.push({id:"a"+i,k:"mc",pt:1,g:q[3]||"",q:q[0],o:q[1],a:q[2]}));
+  sub.p2.forEach((x,i)=>{const o=Array.isArray(x)?{s:x}:x;IT.push({id:"b"+i,k:"tf",pt:2,g:o.g||"",q:o.t||"",s:o.s})});
+  (sub.p3||[]).forEach((q,i)=>IT.push({id:"c"+i,k:"mc",pt:3,g:q[3]||"",q:q[0],o:q[1],a:q[2]}));
+  M={};IT.forEach(m=>M[m.id]=m);
 }
-function fresh(){S={ans:{},sub:false,only:null};resetOrder()}
+const len=m=>m.k=="mc"?m.o.length:m.s.length;
+function resetOrder(){S.ord=IT.map(m=>m.id);S.o={};IT.forEach(m=>S.o[m.id]=rg(len(m)))}
+function fresh(){S={ans:{},sub:false,only:null,f:""};resetOrder()}
 
 function home(){
   $("#quiz").classList.add("hide");$("#home").classList.remove("hide");
@@ -178,60 +317,57 @@ function home(){
   scrollTo(0,0);
 }
 function open(id){
-  sub=SUBJECTS.find(s=>s.id===id);S=null;
+  sub=SUBJECTS.find(s=>s.id===id);build();S=null;
   try{const v=JSON.parse(localStorage.getItem(key()));
-    if(v&&v.q1&&v.q1.length===sub.p1.length&&v.q2.length===sub.p2.length&&v.o&&v.s&&v.ans)S=v}catch(e){}
+    if(v&&v.q1&&!v.ord){v.ord=[...v.q1.map(i=>"a"+i),...v.q2.map(i=>"b"+i)];Object.assign(v.o,v.s)}
+    if(v&&v.ord&&v.ord.length===IT.length&&v.ord.every(x=>M[x])&&v.o&&v.ans)S=v}catch(e){}
   if(!S)fresh();
+  S.f=S.f||"";
   $("#home").classList.add("hide");$("#quiz").classList.remove("hide");
   $("#qt").textContent=sub.name;$("#grid").classList.remove("open");
   render();scrollTo(0,0);
 }
 
-const allIds=()=>[...S.q1.map(i=>"a"+i),...S.q2.map(i=>"b"+i)];
-const vis=()=>allIds().filter(id=>!S.only||S.only.includes(id));
-const idx=id=>+id.slice(1);
-const numOf=id=>id[0]=="a"?S.q1.indexOf(idx(id))+1:sub.p1.length+S.q2.indexOf(idx(id))+1;
-const done=id=>id[0]=="a"?S.ans[id]!==undefined:sub.p2[idx(id)].every((_,k)=>S.ans[id+"."+k]!==undefined);
-const good=id=>id[0]=="a"?S.ans[id]===sub.p1[idx(id)][2]:sub.p2[idx(id)].every((q,k)=>S.ans[id+"."+k]===q[1]);
+const vis=()=>S.ord.filter(id=>(!S.only||S.only.includes(id))&&(!S.f||M[id].g===S.f));
+const numOf=id=>S.ord.indexOf(id)+1;
+const done=id=>M[id].k=="mc"?S.ans[id]!==undefined:M[id].s.every((_,k)=>S.ans[id+"."+k]!==undefined);
+const good=id=>M[id].k=="mc"?S.ans[id]===M[id].a:M[id].s.every((q,k)=>S.ans[id+"."+k]===q[1]);
 
 function qh(id){
-  const i=idx(id),n=numOf(id);let h;
-  if(id[0]=="a"){
-    const q=sub.p1[i],a=S.ans[id];
-    h=`<h3><b>Câu ${n}.</b> ${q[0]}</h3>`+S.o[id].map((oi,p)=>{
+  const m=M[id],n=numOf(id);let h;
+  if(m.k=="mc"){
+    const a=S.ans[id];
+    h=`<h3><b>Câu ${n}.</b> ${m.q}</h3>`+S.o[id].map((oi,p)=>{
       let c="o";if(a===oi)c+=" sel";
-      if(S.sub){if(oi===q[2])c+=" ok";else if(a===oi)c+=" no"}
-      return `<button class="${c}" data-k="${id}" data-v="${oi}"><i>${"ABCDEF"[p]}</i><span>${q[1][oi]}</span></button>`}).join("");
+      if(S.sub){if(oi===m.a)c+=" ok";else if(a===oi)c+=" no"}
+      return `<button class="${c}" data-k="${id}" data-v="${oi}"><i>${"ABCDEF"[p]}</i><span>${m.o[oi]}</span></button>`}).join("");
   }else{
-    const q=sub.p2[i];
-    h=`<h3><b>Câu ${n}.</b> Chọn ĐÚNG hoặc SAI cho mỗi ý:</h3>`+S.s[id].map((si,p)=>{
-      const k=id+"."+si,a=S.ans[k],r=q[si][1];
-      return `<div class="r${S.sub?(a===r?" ok":" no"):""}"><p><b>${"abcdef"[p]})</b> ${q[si][0]}</p><div class="tf">`+
+    h=`<h3><b>Câu ${n}.</b> Chọn ĐÚNG hoặc SAI cho mỗi ý:</h3>`+(m.q?`<blockquote>${m.q}</blockquote>`:"")+S.o[id].map((si,p)=>{
+      const k=id+"."+si,a=S.ans[k],r=m.s[si][1];
+      return `<div class="r${S.sub?(a===r?" ok":" no"):""}"><p><b>${"abcdefgh"[p]})</b> ${m.s[si][0]}</p><div class="tf">`+
         [true,false].map(v=>`<button class="o${a===v?" sel":""}${S.sub&&r===v?" ok":""}${S.sub&&a===v&&r!==v?" no":""}" data-k="${k}" data-v="${+v}">${v?"Đúng":"Sai"}</button>`).join("")+`</div></div>`}).join("");
   }
   return `<section class="q${S.sub?(good(id)?" good":" bad"):""}" id="q${id}">${h}</section>`;
 }
 
 function grade(){
-  const w=[],r=[];let a1=0,t1=0,a2=0,t2=0;
+  const w=[],r=[],c={1:[0,0],2:[0,0],3:[0,0]};
   vis().forEach(id=>{
-    const n=numOf(id),i=idx(id);
-    if(id[0]=="a"){t1++;if(S.ans[id]===sub.p1[i][2]){a1++;r.push("Câu "+n)}else w.push([id,"Câu "+n])}
+    const m=M[id],n=numOf(id);
+    if(m.k=="mc"){c[m.pt][1]++;if(S.ans[id]===m.a){c[m.pt][0]++;r.push("Câu "+n)}else w.push([id,"Câu "+n])}
     else{const bad=[];
-      S.s[id].forEach((si,p)=>{t2++;if(S.ans[id+"."+si]===sub.p2[i][si][1])a2++;else bad.push("abcdef"[p])});
+      S.o[id].forEach((si,p)=>{c[2][1]++;if(S.ans[id+"."+si]===m.s[si][1])c[2][0]++;else bad.push("abcdefgh"[p])});
       if(bad.length)w.push([id,`Câu ${n} (ý ${bad.join(", ")})`]);else r.push("Câu "+n)}
   });
-  return{w,r,a1,t1,a2,t2};
+  return{w,r,c};
 }
 
 function render(){
-  const v=vis(),v1=v.filter(i=>i[0]=="a"),v2=v.filter(i=>i[0]=="b");
+  const v=vis(),T=sub.t||TT;
   let h="";
   if(S.sub){
     const g=grade();
-    h+=`<div class="res"><h2>Kết quả</h2>`+
-      (g.t1?`<p>Phần I: đúng <b>${g.a1}/${g.t1}</b> câu</p>`:"")+
-      (g.t2?`<p>Phần II: đúng <b>${g.a2}/${g.t2}</b> ý</p>`:"")+
+    h+=`<div class="res"><h2>Kết quả</h2>`+[1,2,3].map(p=>g.c[p][1]?`<p>${T[p-1].split("|")[0]}: đúng <b>${g.c[p][0]}/${g.c[p][1]}</b> ${p==2?"ý":"câu"}</p>`:"").join("")+
       (g.w.length?"":`<p><b>Em làm đúng tất cả. Giỏi lắm! 🎉</b></p>`)+
       `<h4 class="g">Câu đúng (${g.r.length})</h4><div class="chips">${g.r.map(x=>`<span class="chip">${x}</span>`).join("")||"<span class='sc'>Chưa có</span>"}</div>`+
       `<h4 class="rd">Câu sai (${g.w.length})</h4><div class="chips">${g.w.map(x=>`<button class="chip w" data-go="${x[0]}">${x[1]}</button>`).join("")||"<span class='sc'>Không có</span>"}</div>`+
@@ -240,10 +376,17 @@ function render(){
   }else if(S.only){
     h+=`<div class="note">Đang làm lại <b>${S.only.length}</b> câu sai. <button class="btn" id="all">Xem tất cả câu</button></div>`;
   }
-  if(v1.length)h+=`<h2 class="ph">I. Trắc nghiệm nhiều lựa chọn</h2>`+v1.map(qh).join("");
-  if(v2.length)h+=`<h2 class="ph">II. Trắc nghiệm đúng / sai</h2>`+v2.map(qh).join("");
+  let lp=0,lg=null;
+  v.forEach(id=>{
+    const m=M[id];
+    if(m.pt!==lp){const [a,b]=T[m.pt-1].split("|");h+=`<h2 class="ph">${a}. ${b}</h2>`;lp=m.pt;lg=null}
+    if(sub.groups&&m.g!==lg){h+=`<h3 class="gh">Phần ${sub.groups[m.g]}</h3>`;lg=m.g}
+    h+=qh(id);
+  });
   if(!S.sub)h+=`<button class="btn p big" id="sb">Nộp bài</button>`;
   $("#app").innerHTML=h;
+  const gf=$("#gf");gf.classList.toggle("hide",!sub.groups);
+  if(sub.groups)gf.innerHTML=`<span class="sc">Ôn phần:</span>`+[["","Tất cả"],...Object.entries(sub.groups)].map(([k,n])=>`<button class="btn sh gfb${S.f===k?" p":""}" data-f="${k}">${k?"Chỉ "+n:n}</button>`).join("");
   document.querySelectorAll(".sh").forEach(b=>b.disabled=S.sub);
   bar();
 }
@@ -276,8 +419,8 @@ function submit(){
 function retry(){
   const ids=[...new Set(grade().w.map(x=>x[0]))];
   ids.forEach(id=>{
-    if(id[0]=="a")delete S.ans[id];
-    else sub.p2[idx(id)].forEach((q,k)=>{if(S.ans[id+"."+k]!==q[1])delete S.ans[id+"."+k]});
+    if(M[id].k=="mc")delete S.ans[id];
+    else M[id].s.forEach((q,k)=>{if(S.ans[id+"."+k]!==q[1])delete S.ans[id+"."+k]});
   });
   S.only=ids;S.sub=false;save();render();scrollTo(0,0);
 }
@@ -285,11 +428,17 @@ function restart(){
   if(!confirm("Xoá toàn bộ bài đã làm và làm lại từ đầu?"))return;
   S.ans={};S.sub=false;S.only=null;save();render();scrollTo(0,0);
 }
+function shufQ(){
+  const b={},ks=[];
+  S.ord.forEach(id=>{const k=M[id].pt+"|"+M[id].g;(b[k]=b[k]||(ks.push(k),[])).push(id)});
+  S.ord=ks.flatMap(k=>shuf(b[k]));
+}
 
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;
   if(t.dataset.sub)return open(t.dataset.sub);
   if(t.dataset.go)return go(t.dataset.go);
+  if(t.classList.contains("gfb")&&!S.sub){S.f=t.dataset.f;S.only=null;save();return render()}
   if(t.dataset.k&&S&&!S.sub){
     const k=t.dataset.k,v=t.dataset.v;
     S.ans[k]=k.includes(".")?v==="1":+v;save();
@@ -299,9 +448,9 @@ document.addEventListener("click",e=>{
     case"back":return home();
     case"nx":return nextUn();
     case"gb":return $("#grid").classList.toggle("open");
-    case"sq":S.q1=shuf(S.q1);S.q2=shuf(S.q2);save();return render();
-    case"so":for(const k in S.o)S.o[k]=shuf(S.o[k]);for(const k in S.s)S.s[k]=shuf(S.s[k]);save();return render();
-    case"df":{const a=S.ans,s=S.sub,o=S.only;resetOrder();S.ans=a;S.sub=s;S.only=o;save();return render()}
+    case"sq":shufQ();save();return render();
+    case"so":for(const k in S.o)S.o[k]=shuf(S.o[k]);save();return render();
+    case"df":resetOrder();save();return render();
     case"rs":case"rs2":return restart();
     case"sb":return submit();
     case"rt":return retry();
